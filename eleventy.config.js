@@ -115,8 +115,8 @@ eleventyConfig.addCollection("subFolders", function(collectionApi) {
 
 	// 5. ASSETS & WATCH TARGETS
 	eleventyConfig.addPassthroughCopy({ "./public/": "/" });
-	eleventyConfig.addPassthroughCopy("./content/feed/pretty-atom-feed.xsl");
-	eleventyConfig.addWatchTarget("content/**/*.{svg,webp,png,jpeg}");
+	eleventyConfig.addPassthroughCopy("./src/feed/pretty-atom-feed.xsl");
+	eleventyConfig.addWatchTarget("src/**/*.{svg,webp,png,jpeg}");
 	
 	eleventyConfig.addBundle("css", { toFileDirectory: "dist" });
 	eleventyConfig.addBundle("js", { toFileDirectory: "dist" });
@@ -156,9 +156,7 @@ export const config = {
 	markdownTemplateEngine: "njk",
 	htmlTemplateEngine: "njk",
 	dir: {
-		input: "content",
-		includes: "../_includes",
-		data: "../_data",
+		input: "src",
 		output: "_site"
 	},
 };

@@ -25,13 +25,13 @@ function generateAccessKey(collectionName, index) {
 }
 
 function getAllCollections() {
-    const contentDir = './content';
+    const contentDir = './src';
     const folders = fs.readdirSync(contentDir, { withFileTypes: true })
         .filter(dirent => dirent.isDirectory())
         .map(dirent => dirent.name)
-        .filter(name => !['feed', 'home', 'pages'].includes(name));
+        .filter(name => !name.startsWith('_') && !['feed', 'home', 'pages'].includes(name));
 
-    const csvPath = './_data/research_data.csv';
+    const csvPath = './src/_data/research_data.csv';
     let csvCollections = [];
     if (fs.existsSync(csvPath)) {
         const content = fs.readFileSync(csvPath, 'utf-8');

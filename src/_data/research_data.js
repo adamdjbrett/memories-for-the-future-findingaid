@@ -34,7 +34,7 @@ function parseCsvLine(line) {
 }
 
 export default function () {
-  const csvPath = path.resolve(process.cwd(), "_data", "research_data.csv");
+  const csvPath = path.resolve(process.cwd(), "src", "_data", "research_data.csv");
 
   if (!fs.existsSync(csvPath)) {
     return [];
